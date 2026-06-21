@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carbon Footprint Mini Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <main>
+    <header class="masthead">
+      <p class="kicker">Carbon Footprint · Mini Tracker</p>
+      <h1>See your<br /><span class="ital">environmental</span> impact.</h1>
+      <p class="sub">Three habits drive most of a person's yearly carbon: how you move, the power you use, and what you eat. Estimate yours in under a minute.</p>
+    </header>
+
+    <div class="grid">
+      <!-- FORM -->
+      <section class="panel form-panel">
+        <div class="field">
+          <label>How do you usually get around?</label>
+          <div class="seg" data-group="transport">
+            <button data-value="car" class="active">Car</button>
+            <button data-value="bus">Bus</button>
+            <button data-value="train">Train</button>
+            <button data-value="bike">Bike</button>
+            <button data-value="walk">Walk</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Distance travelled per week <span class="unit" id="kmVal">50 km</span></label>
+          <input type="range" id="km" min="0" max="500" value="50" step="5" />
+        </div>
+
+        <div class="field">
+          <label>Home electricity per month <span class="unit" id="kwhVal">200 kWh</span></label>
+          <input type="range" id="kwh" min="0" max="1000" value="200" step="10" />
+        </div>
+
+        <div class="field">
+          <label>Diet</label>
+          <div class="seg" data-group="diet">
+            <button data-value="meat-heavy">Meat-heavy</button>
+            <button data-value="average" class="active">Average</button>
+            <button data-value="vegetarian">Vegetarian</button>
+            <button data-value="vegan">Vegan</button>
+          </div>
+        </div>
+
+        <button id="calcBtn" class="calc">Calculate my footprint</button>
+      </section>
+
+      <!-- RESULT -->
+      <section class="panel result-panel" id="resultPanel">
+        <div class="result-empty" id="resultEmpty">
+          <div class="dial">CO₂</div>
+          <p>Set your habits and hit calculate to see your estimated yearly footprint.</p>
+        </div>
+
+        <div class="result-body hidden" id="resultBody">
+          <p class="result-label">Estimated yearly footprint</p>
+          <div class="big-number"><span id="totalNum">0</span><small>kg CO₂ / year</small></div>
+          <p class="benchmark" id="benchmark"></p>
+
+          <div class="stack" id="stackBar"></div>
+          <div class="legend">
+            <span><i style="background:var(--transport)"></i>Transport <b id="legTransport">0</b></span>
+            <span><i style="background:var(--energy)"></i>Electricity <b id="legEnergy">0</b></span>
+            <span><i style="background:var(--diet)"></i>Diet <b id="legDiet">0</b></span>
+          </div>
+
+          <div class="tips" id="tips"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">Estimates use average emission factors · for awareness, not certification</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
